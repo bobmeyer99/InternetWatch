@@ -1,0 +1,14 @@
+# Only the files listed here are published
+*
+!.gitignore
+!LICENSE.md
+!README.md
+!install.sh
+!main.py
+!plugin.py
+!profile.json
+!requirements.txt
+!version.py
+!watch.py
+!tests/
+!tests/test_watch.py

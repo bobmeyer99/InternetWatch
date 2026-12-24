@@ -1,0 +1,204 @@
+{
+  "editors": [
+    {
+      "id": "net",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1,2",
+          "names": {
+            "0": "Down",
+            "1": "Up",
+            "2": "Checking"
+          }
+        }
+      ]
+    },
+    {
+      "id": "yesno",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1",
+          "names": {
+            "0": "No",
+            "1": "Yes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1,2",
+          "names": {
+            "0": "No Alert",
+            "1": "UD Mobile",
+            "2": "Pushover"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mins",
+      "ranges": [
+        {
+          "uom": "45",
+          "min": 0,
+          "max": 100000,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 10000,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "when",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1",
+          "names": {
+            "0": "None yet",
+            "1": "Recorded"
+          }
+        }
+      ]
+    },
+    {
+      "id": "alerttest",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1,2,3",
+          "names": {
+            "0": "Not Tried",
+            "1": "Sent",
+            "2": "Failed",
+            "3": "Alerts Are Off"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ED_CONTROLLER_ST",
+      "ranges": [
+        {
+          "subset": "0,1",
+          "uom": "25",
+          "names": {
+            "0": "Not Connected",
+            "1": "Connected"
+          }
+        }
+      ]
+    }
+  ],
+  "nodedefs": [
+    {
+      "id": "controller",
+      "name": "Internet Watch",
+      "properties": [
+        {
+          "id": "NET",
+          "name": "Internet",
+          "editor": "net"
+        },
+        {
+          "id": "RESTART",
+          "name": "Restart Router",
+          "editor": "yesno"
+        },
+        {
+          "id": "OUT_NOW",
+          "name": "Current Outage",
+          "editor": "mins"
+        },
+        {
+          "id": "OUT_LAST",
+          "name": "Last Outage Length",
+          "editor": "mins"
+        },
+        {
+          "id": "OUT_WHEN",
+          "name": "Last Outage Began",
+          "editor": "when"
+        },
+        {
+          "id": "OUT_TODAY",
+          "name": "Outages Today",
+          "editor": "count"
+        },
+        {
+          "id": "DOWN_TODAY",
+          "name": "Downtime Today",
+          "editor": "mins"
+        },
+        {
+          "id": "TRIES",
+          "name": "Restarts This Outage",
+          "editor": "count"
+        },
+        {
+          "id": "ALERT_BY",
+          "name": "Alert By",
+          "editor": "method"
+        },
+        {
+          "id": "ALERT_TEST",
+          "name": "Last Test Alert",
+          "editor": "alerttest"
+        },
+        {
+          "id": "ST",
+          "name": "Status",
+          "editor": "ED_CONTROLLER_ST"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "SET_ALERT_METHOD",
+            "name": "Set Alert By",
+            "native": "false",
+            "format": "/value/${c}/to ${v}/",
+            "parameters": [
+              {
+                "id": "",
+                "editor": "method",
+                "init": "ALERT_BY"
+              }
+            ]
+          },
+          {
+            "id": "TEST_ALERT",
+            "name": "Send Test Alert",
+            "native": "false"
+          },
+          {
+            "id": "TEST_RESTART",
+            "name": "Test Router Restart",
+            "native": "false"
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    }
+  ],
+  "linkdefs": []
+}
